@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bộ công cụ học tập</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", sans-serif;
+      transition: all 0.2s ease;
+    }
+
+    body {
+      margin: 0;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #007bff;
+      color: white;
+      padding: 10px 20px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .tools-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 8px 0;
+      justify-content: center;
+      background: #e8f0ff;
+      padding: 10px;
+      border-bottom: 2px solid #007bff;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 1px solid #007bff;
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .tool-btn:hover {
+      background: #007bff;
+      color: white;
+    }
+
+    .search-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 6px;
+      outline: none;
+    }
+
+    .dark-mode-toggle {
+      cursor: pointer;
+      background: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    main {
+      padding: 20px;
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .tool-box {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .ads {
+      background: #e0e0e0;
+      text-align: center;
+      padding: 15px;
+      border-radius: 10px;
+      margin: 10px auto;
+      width: 90%;
+    }
+
+    /* Dark mode */
+    body.dark {
+      background: #121212;
+      color: #f1f1f1;
+    }
+
+    body.dark header {
+      background: #222;
+    }
+
+    body.dark .tool-btn {
+      border-color: #bbb;
+      background: #333;
+      color: #f1f1f1;
+    }
+
+    body.dark .tool-btn:hover {
+      background: #555;
+    }
+
+    body.dark .tools-bar {
+      background: #1d1d1d;
+      border-color: #555;
+    }
+
+    body.dark .tool-box {
+      background: #1c1c1c;
+      box-shadow: 0 0 6px rgba(255, 255, 255, 0.05);
+    }
+
+    body.dark .ads {
+      background: #2a2a2a;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .search-toggle {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🧠 Tool học tập</div>
+    <div class="search-toggle">
+      <input type="text" id="search" placeholder="Tìm tool..." />
+      <button class="dark-mode-toggle" onclick="toggleDarkMode()">🌙</button>
+    </div>
+  </header>
+
+  <div class="tools-bar" id="toolsBar">
+    <button class="tool-btn" onclick="openTool('tool1')">Máy tính</button>
+    <button class="tool-btn" onclick="openTool('tool2')">Chuyển đổi đơn vị</button>
+    <button class="tool-btn" onclick="openTool('tool3')">Giải phương trình</button>
+    <button class="tool-btn" onclick="openTool('tool4')">Random số</button>
+    <button class="tool-btn" onclick="openTool('tool5')">Đếm từ</button>
+    <button class="tool-btn" onclick="openTool('tool6')">Tạo mật khẩu</button>
+    <button class="tool-btn" onclick="openTool('tool7')">Tính điểm</button>
+    <button class="tool-btn" onclick="openTool('tool8')">Tính lãi suất</button>
+    <button class="tool-btn" onclick="openTool('tool9')">Đổi tiền tệ</button>
+    <button class="tool-btn" onclick="openTool('tool10')">Thống kê ký tự</button>
+    <button class="tool-btn" onclick="openTool('tool11')">Chuyển chữ hoa/thường</button>
+    <button class="tool-btn" onclick="openTool('tool12')">Giải hệ</button>
+    <button class="tool-btn" onclick="openTool('tool13')">Lọc số</button>
+    <button class="tool-btn" onclick="openTool('tool14')">Đếm ký tự</button>
+    <button class="tool-btn" onclick="openTool('tool15')">Tạo mã QR</button>
+    <button class="tool-btn" onclick="openTool('tool16')">Giải tích phân</button>
+    <button class="tool-btn" onclick="openTool('tool17')">Chuyển đổi thời gian</button>
+    <button class="tool-btn" onclick="openTool('tool18')">Tính BMI</button>
+    <button class="tool-btn" onclick="openTool('tool19')">Chuyển đổi nhiệt độ</button>
+    <button class="tool-btn" onclick="openTool('tool20')">Trò chơi nhỏ</button>
+  </div>
+
+  <div class="ads">🔸 Chỗ đặt quảng cáo (banner 728x90)</div>
+
+  <main id="toolContent">
+    <div class="tool-box">👉 Chọn một công cụ phía trên để bắt đầu.</div>
+  </main>
+
+  <div class="ads">📢 Quảng cáo ở cuối trang</div>
+
+  <script>
+    const tools = {
+      tool1: "Đây là máy tính đơn giản.",
+      tool2: "Công cụ chuyển đổi đơn vị.",
+      tool3: "Giải phương trình nhanh.",
+      tool4: "Random số từ 1 đến 100.",
+      tool5: "Đếm số từ trong đoạn văn.",
+      tool6: "Tạo mật khẩu ngẫu nhiên.",
+      tool7: "Tính điểm trung bình.",
+      tool8: "Tính lãi suất đơn và kép.",
+      tool9: "Đổi tiền tệ giữa các quốc gia.",
+      tool10: "Thống kê ký tự trong văn bản.",
+      tool11: "Chuyển chữ hoa/thường.",
+      tool12: "Giải hệ phương trình.",
+      tool13: "Lọc số trong chuỗi ký tự.",
+      tool14: "Đếm ký tự cụ thể.",
+      tool15: "Tạo mã QR từ văn bản.",
+      tool16: "Giải tích phân cơ bản.",
+      tool17: "Chuyển đổi thời gian.",
+      tool18: "Tính chỉ số BMI.",
+      tool19: "Chuyển đổi nhiệt độ.",
+      tool20: "Trò chơi nhỏ vui vẻ."
+    };
+
+    function openTool(id) {
+      const toolBox = document.getElementById("toolContent");
+      toolBox.innerHTML = `<div class="tool-box"><h3>${id}</h3><p>${tools[id]}</p></div>`;
+    }
+
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+    }
+
+    document.getElementById("search").addEventListener("input", function() {
+      const keyword = this.value.toLowerCase();
+      document.querySelectorAll(".tool-btn").forEach(btn => {
+        btn.style.display = btn.textContent.toLowerCase().includes(keyword)
+          ? "inline-block"
+          : "none";
+      });
+    });
+  </script>
+</body>
+</html>
